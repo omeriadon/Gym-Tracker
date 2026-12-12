@@ -1,18 +1,18 @@
-import SwiftUI
 import SwiftData
+import SwiftUI
 
 struct ExerciseAddView: View {
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject private var workoutManager: WorkoutManager
     @Binding var showingExerciseSheet: Bool
     @Binding var showExitConfirmation: Bool
-    
+
     // State for the selected exercise flow
     @State private var selectedExercise: Exercize?
     @State private var reps = ""
     @State private var weight = ""
     @State private var failureLevel: FailureLevel = .noFailure
-    
+
     var body: some View {
         NavigationStack {
             if selectedExercise == nil {
@@ -47,14 +47,13 @@ struct ExerciseAddView: View {
                     }
                 }
             }
-
         }
         .presentationDetents([.large])
         .presentationCornerRadius(30)
         .presentationBackground(content: { UltraThinView() })
         .interactiveDismissDisabled()
         .alert("Exit Exercise Logging?", isPresented: $showExitConfirmation) {
-            Button("Cancel", role: .cancel) { }
+            Button("Cancel", role: .cancel) {}
             Button("Exit") {
                 selectedExercise = nil
                 showingExerciseSheet = false
@@ -69,14 +68,14 @@ private struct ExerciseSelectionView: View {
     @EnvironmentObject private var workoutManager: WorkoutManager
     @Binding var selectedExercise: Exercize?
     @State private var searchText = ""
-    
+
     var filteredExercises: [Exercize] {
         if searchText.isEmpty {
             return allExercizes
         }
         return allExercizes.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
     }
-    
+
     var body: some View {
         List {
             if let workout = workoutManager.activeWorkout {
@@ -93,7 +92,7 @@ private struct ExerciseSelectionView: View {
                     }
                     .listRowBackground(UltraThinView())
                 }
-                
+
                 Section {
                     ForEach(filteredExercises, id: \.id) { exercise in
                         Button {
@@ -124,7 +123,7 @@ private struct QuickAddExerciseGroup: View {
     @EnvironmentObject private var workoutManager: WorkoutManager
     let exerciseName: String
     let sets: [ExercizeSet]
-    
+
     var body: some View {
         DisclosureGroup {
             ForEach(sets, id: \.id) { set in
@@ -139,7 +138,7 @@ private struct QuickAddExerciseGroup: View {
 private struct QuickAddSetButton: View {
     @EnvironmentObject private var workoutManager: WorkoutManager
     let set: ExercizeSet
-    
+
     var body: some View {
         Button {
             let newSet = ExercizeSet(

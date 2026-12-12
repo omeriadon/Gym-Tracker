@@ -1,14 +1,14 @@
-import SwiftUI
 import SwiftData
+import SwiftUI
 
 class WorkoutListManager {
     static let shared = WorkoutListManager()
     private var modelContext: ModelContext?
-    
+
     private init() {}
-    
+
     func setModelContext(_ context: ModelContext) {
-        self.modelContext = context
+        modelContext = context
     }
 
     func fetchWorkouts() -> [Workout] {

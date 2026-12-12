@@ -1,5 +1,5 @@
-import SwiftUI
 import SwiftData
+import SwiftUI
 
 struct ActiveWorkoutView: View {
     @Environment(\.modelContext) private var modelContext
@@ -9,12 +9,12 @@ struct ActiveWorkoutView: View {
     @State private var showExitConfirmation = false
     @State private var workoutName: String = ""
     @State private var workoutNotes: String = ""
-    
+
     var body: some View {
         NavigationView {
             ZStack {
                 GradientBackgroundView.random()
-                
+
                 VStack {
                     if let workout = workoutManager.activeWorkout {
                         ActiveWorkoutContent(
@@ -50,7 +50,7 @@ private struct ActiveWorkoutContent: View {
     let workout: Workout
     @Binding var showingExerciseSheet: Bool
     @EnvironmentObject private var workoutManager: WorkoutManager
-    
+
     var body: some View {
         VStack {
             Text("Active Workout: \(workout.name)")
@@ -60,11 +60,11 @@ private struct ActiveWorkoutContent: View {
                     .font(.title2)
                     .monospacedDigit()
             }
-            
+
             ExerciseSetsList(workout: workout)
-            
+
             Spacer()
-            
+
             HStack {
                 Button {
                     showingExerciseSheet = true
@@ -74,7 +74,7 @@ private struct ActiveWorkoutContent: View {
                         .background { UltraThinView() }
                         .clipShape(RoundedRectangle(cornerRadius: 15))
                 }
-                
+
                 Button {
                     workoutManager.endWorkout()
                 } label: {
@@ -91,7 +91,7 @@ private struct ActiveWorkoutContent: View {
 
 private struct ExerciseSetsList: View {
     let workout: Workout
-    
+
     var body: some View {
         List {
             if !workout.exercizeSets.isEmpty {
@@ -120,7 +120,7 @@ private struct ExerciseSetRow: View {
     @State private var editReps: String = ""
     @State private var editWeight: String = ""
     @State private var editFailureLevel: FailureLevel = .noFailure
-    
+
     var body: some View {
         HStack {
             Circle()
@@ -140,7 +140,7 @@ private struct ExerciseSetRow: View {
             } label: {
                 Label("Delete", systemImage: "trash")
             }
-            
+
             Button {
                 editReps = "\(set.reps)"
                 editWeight = "\(set.weight)"
@@ -150,7 +150,7 @@ private struct ExerciseSetRow: View {
                 Label("Edit", systemImage: "pencil")
             }
             .tint(.yellow)
-            
+
             Button {
                 let newSet = ExercizeSet(
                     id: UUID(),
@@ -203,7 +203,8 @@ private struct ExerciseSetRow: View {
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Save") {
                             if let reps = Int(editReps),
-                               let weight = Double(editWeight) {
+                               let weight = Double(editWeight)
+                            {
                                 set.reps = reps
                                 set.weight = weight
                                 set.hitFailure = editFailureLevel
@@ -212,20 +213,18 @@ private struct ExerciseSetRow: View {
                             }
                         }
                     }
-
                 }
                 .presentationCompactAdaptation(.sheet)
                 .presentationCornerRadius(30)
                 .presentationBackground(content: { UltraThinView() })
             }
         }
-        
     }
 }
 
 private struct NoActiveWorkoutView: View {
     @Binding var showingNewWorkoutSheet: Bool
-    
+
     var body: some View {
         VStack {
             Text("No Active Workout")
@@ -249,7 +248,7 @@ private struct NewWorkoutSheet: View {
     @Binding var notes: String
     let modelContext: ModelContext
     let workoutManager: WorkoutManager
-    
+
     var body: some View {
         NavigationStack {
             Spacer()

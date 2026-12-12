@@ -1,12 +1,12 @@
 //
-    //  ExercizeListView.swift
-    //  Gym Tracker
-    //
-    //  Created by Adon Omeri on 12/4/2025.
-    //
+//  ExercizeListView.swift
+//  Gym Tracker
+//
+//  Created by Adon Omeri on 12/4/2025.
+//
 
-import SwiftUI
 import SwiftData
+import SwiftUI
 
 struct ExercizeListView: View {
     @State private var searchText = ""
@@ -14,21 +14,21 @@ struct ExercizeListView: View {
     @State private var selectedTokens: [SearchToken] = []
     @Environment(\.modelContext) private var modelContext
     @Query var bookmarks: [Bookmark]
-    
+
     var suggestedTokens: [SearchToken] {
         var tokens = allExercizes.commonGroups(limit: Int.max).map { SearchToken.category(ExercizeToken(rawValue: $0) ?? .other) }
         tokens.append(contentsOf: allExercizes.commonMuscles(limit: Int.max).map { SearchToken.muscle($0) })
         return tokens
     }
-    
+
     var body: some View {
         NavigationStack {
             ZStack {
                 GradientBackgroundView.random()
-                
+
                 List {
                     let filteredExercizes = allExercizes.filtered(by: selectedTokens, searchText: searchText, bookmarks: bookmarks)
-                    
+
                     if filteredExercizes.isEmpty {
                         Text("No exercises found")
                             .foregroundColor(.secondary)
@@ -61,14 +61,14 @@ struct ExercizeListView: View {
                 prompt: "Search exercises"
             ) { token in
                 switch token {
-                    case .category(let category):
-                        Label(category.rawValue, systemImage: category.icon)
-                    case .muscle(let muscle):
-                        Label(muscle, systemImage: getMuscleIcon(muscle))
-                    default:
-                        Label("Error", systemImage: "triangle.exclamationmark")
-                        
-                }            }
+                case let .category(category):
+                    Label(category.rawValue, systemImage: category.icon)
+                case let .muscle(muscle):
+                    Label(muscle, systemImage: getMuscleIcon(muscle))
+                default:
+                    Label("Error", systemImage: "triangle.exclamationmark")
+                }
+            }
             .searchSuggestions {
                 if searchText.isEmpty {
                     Section("Categories") {
@@ -134,16 +134,15 @@ struct ExercizeListView: View {
             }
         }
     }
-    
+
     private func getMuscleIcon(_ muscle: String) -> String {
         switch muscle.lowercased() {
-            case "chest": return "figure.strengthtraining.functional"
-            case "back": return "figure.strengthtraining.traditional"
-            case "legs": return "figure.run"
-            case "arms": return "figure.arms.open"
-            case "shoulders": return "figure.boxing"
-            default: return "figure.strengthtraining.traditional"
+        case "chest": return "figure.strengthtraining.functional"
+        case "back": return "figure.strengthtraining.traditional"
+        case "legs": return "figure.run"
+        case "arms": return "figure.arms.open"
+        case "shoulders": return "figure.boxing"
+        default: return "figure.strengthtraining.traditional"
         }
     }
 }
-

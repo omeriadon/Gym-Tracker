@@ -6,11 +6,11 @@ struct ExerciseSetLogView: View {
     let exercise: Exercize
     let onSave: (ExercizeSet) -> Void
     let onCancel: () -> Void
-    
+
     @State private var reps = ""
     @State private var weight = ""
     @State private var failureLevel: FailureLevel = .noFailure
-    
+
     var body: some View {
         List {
             Section {
@@ -20,7 +20,7 @@ struct ExerciseSetLogView: View {
                 Label("Selected Exercise", systemImage: "dumbbell")
             }
             .listRowBackground(UltraThinView())
-            
+
             Section {
                 TextField("Reps", text: $reps)
                     .keyboardType(.numberPad)
@@ -38,7 +38,6 @@ struct ExerciseSetLogView: View {
                 }
                 .listRowBackground(failureLevel.color.opacity(0.2))
                 .pickerStyle(.menu)
-                
 
             } header: {
                 Label("Set Details", systemImage: "chart.bar")
@@ -46,12 +45,12 @@ struct ExerciseSetLogView: View {
         }
         .scrollContentBackground(.hidden)
         .navigationTitle("Log Exercise Set")
-        
+
         Button {
             guard let repsInt = Int(reps),
                   let weightDouble = Double(weight),
                   let workout = workoutManager.activeWorkout else { return }
-            
+
             let set = ExercizeSet(
                 id: UUID(),
                 reps: repsInt,
@@ -61,7 +60,7 @@ struct ExerciseSetLogView: View {
                 exercize: exercise,
                 hitFailure: failureLevel
             )
-            
+
             onSave(set)
         } label: {
             Text("Save Set")

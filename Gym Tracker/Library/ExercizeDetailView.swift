@@ -5,8 +5,8 @@
 //  Created by Adon Omeri on 12/4/2025.
 //
 
-import SwiftUI
 import SwiftData
+import SwiftUI
 
 struct ExercizeDetailView: View {
     var exercize: Exercize
@@ -59,7 +59,6 @@ struct ExercizeDetailView: View {
                         if isBookmarked {
                             let name = exercize.name
                             let fetchDescriptor = FetchDescriptor<Bookmark>(predicate: #Predicate { $0.name == name && $0.type == "exercise" })
-
 
                             if let bookmark = try? modelContext.fetch(fetchDescriptor).first {
                                 modelContext.delete(bookmark)

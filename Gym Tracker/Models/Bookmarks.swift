@@ -14,12 +14,12 @@ class Bookmark {
     var name: String
     var type: String
     var timestamp: Date
-    
+
     init(name: String, type: String) {
-        self.id = UUID()
+        id = UUID()
         self.name = name
         self.type = type
-        self.timestamp = Date()
+        timestamp = Date()
     }
 }
 
@@ -119,4 +119,3 @@ struct BookmarksView: View {
         }
     }
 }
-

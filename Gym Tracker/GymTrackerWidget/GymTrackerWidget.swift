@@ -1,6 +1,6 @@
-import WidgetKit
 import ActivityKit
 import SwiftUI
+import WidgetKit
 
 @main
 struct GymTrackerWidgets: WidgetBundle {
@@ -27,13 +27,13 @@ struct WorkoutActivityConfiguration: Widget {
                         .font(.headline)
                         .foregroundStyle(.primary)
                 }
-                
+
                 DynamicIslandExpandedRegion(.trailing) {
                     Text(formatDuration(context.state.duration))
                         .font(.system(.body, design: .monospaced))
                         .foregroundStyle(.primary)
                 }
-                
+
                 DynamicIslandExpandedRegion(.bottom) {
                     HStack {
                         if let exercise = context.state.currentExerciseName {
@@ -59,14 +59,13 @@ struct WorkoutActivityConfiguration: Widget {
             }
         }
     }
-    
+
     private func formatDuration(_ duration: TimeInterval) -> String {
         let minutes = Int(duration) / 60
         let seconds = Int(duration) % 60
         return String(format: "%02d:%02d", minutes, seconds)
     }
 }
-
 
 struct UltraThinView: View {
     var body: some View {

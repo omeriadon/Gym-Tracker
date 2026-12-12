@@ -1,10 +1,10 @@
-import SwiftUI
 import ColorfulX
+import SwiftUI
 
 struct WorkoutBannerView: View {
     @EnvironmentObject private var workoutManager: WorkoutManager
     @State private var isAppearing = false
-    
+
     var body: some View {
         Color.clear
             .frame(height: 0)
@@ -16,17 +16,15 @@ struct WorkoutBannerView: View {
                                 .font(.headline)
                                 .foregroundStyle(.primary)
                                 .transition(.moveAndFade())
-                            
+
                             Spacer()
-                            
+
                             Text(formatDuration(workout.duration))
                                 .font(.system(.subheadline, design: .monospaced))
                                 .foregroundStyle(.primary)
                                 .contentTransition(.numericText())
                                 .animation(.default, value: workout.duration)
-                            
-                            
-                            
+
                             Button {
                                 withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
                                     workoutManager.endWorkout()
@@ -38,7 +36,7 @@ struct WorkoutBannerView: View {
                             .buttonStyle(.borderedProminent)
                             .tint(.red)
                         }
-                        
+
                         if let currentExercise = workout.exercizeSets.last?.exercize.name {
                             Text(currentExercise)
                                 .font(.subheadline)
@@ -68,12 +66,12 @@ struct WorkoutBannerView: View {
                 }
             }
     }
-    
+
     func formatDuration(_ duration: TimeInterval) -> String {
         let hours = Int(duration) / 3600
         let minutes = Int(duration) / 60 % 60
         let seconds = Int(duration) % 60
-        
+
         if hours > 0 {
             return String(format: "%d:%02d:%02d", hours, minutes, seconds)
         } else {

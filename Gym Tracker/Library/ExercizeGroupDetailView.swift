@@ -5,8 +5,8 @@
 //  Created by Adon Omeri on 13/4/2025.
 //
 
-import SwiftUI
 import SwiftData
+import SwiftUI
 
 struct ExercizeGroupDetailView: View {
     var name: String
@@ -17,17 +17,17 @@ struct ExercizeGroupDetailView: View {
     private var groupStruct: ExercizeGroupStruct? {
         exerciseGroups.first { $0.name.capitalized == name.capitalized }
     }
-    
+
     var body: some View {
         NavigationStack {
             ZStack {
                 // Add the gradient background
                 GradientBackgroundView.random()
-                
+
                 VStack {
                     Spacer()
                         .frame(height: 15)
-                    
+
                     List {
                         Section {
                             ForEach(allExercizes.filter { $0.group.capitalized == name.capitalized }) { exercize in

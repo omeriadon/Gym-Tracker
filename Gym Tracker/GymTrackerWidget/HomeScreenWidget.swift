@@ -1,7 +1,7 @@
-import WidgetKit
-import SwiftUI
-import SwiftData
 import os
+import SwiftData
+import SwiftUI
+import WidgetKit
 
 private let logger = Logger(subsystem: "com.omeriadon.GymTracker", category: "HomeScreenWidget")
 
@@ -13,35 +13,35 @@ struct HomeScreenProvider: TimelineProvider {
             Workout.self,
             ExercizeSet.self,
             Exercize.self,
-            Bookmark.self
+            Bookmark.self,
         ])
-        
+
         let modelConfiguration = ModelConfiguration(
             schema: schema,
             isStoredInMemoryOnly: false,
             groupContainer: .identifier("group.com.omeriadon.GymTracker")
         )
-        
+
         do {
-            self.modelContainer = try ModelContainer(for: schema, configurations: [modelConfiguration])
+            modelContainer = try ModelContainer(for: schema, configurations: [modelConfiguration])
         } catch {
             logger.error("Failed to create model container: \(error.localizedDescription)")
             fatalError("Could not initialize ModelContainer: \(error)")
         }
     }
 
-    func placeholder(in context: Context) -> HomeScreenEntry {
+    func placeholder(in _: Context) -> HomeScreenEntry {
         HomeScreenEntry(date: Date(), lastWorkout: nil)
     }
 
-    func getSnapshot(in context: Context, completion: @escaping (HomeScreenEntry) -> ()) {
+    func getSnapshot(in _: Context, completion: @escaping (HomeScreenEntry) -> Void) {
         Task { @MainActor in
             let entry = await getEntry()
             completion(entry)
         }
     }
 
-    func getTimeline(in context: Context, completion: @escaping (Timeline<HomeScreenEntry>) -> ()) {
+    func getTimeline(in _: Context, completion: @escaping (Timeline<HomeScreenEntry>) -> Void) {
         Task { @MainActor in
             let entry = await getEntry()
             let currentDate = Date()
@@ -50,7 +50,7 @@ struct HomeScreenProvider: TimelineProvider {
             completion(timeline)
         }
     }
-    
+
     @MainActor
     private func getEntry() async -> HomeScreenEntry {
         let context = modelContainer.mainContext
@@ -58,7 +58,7 @@ struct HomeScreenProvider: TimelineProvider {
             predicate: #Predicate<Workout> { !$0.isActive }, sortBy: [SortDescriptor(\Workout.date, order: .reverse)]
         )
         fetchDescriptor.fetchLimit = 1
-        
+
         do {
             let lastWorkout = try context.fetch(fetchDescriptor).first
             logger.debug("Found last workout: \(lastWorkout?.name ?? "nil"), date: \(lastWorkout?.date ?? Date())")
@@ -78,13 +78,13 @@ struct HomeScreenEntry: TimelineEntry {
 struct HomeScreenWidgetEntryView: View {
     var entry: HomeScreenProvider.Entry
     @Environment(\.widgetFamily) var family
-    
+
     var shouldShowWorkoutEncouragement: Bool {
         guard let lastWorkout = entry.lastWorkout else { return true }
         let hoursSinceLastWorkout = Date().timeIntervalSince(lastWorkout.date) / 3600
         return hoursSinceLastWorkout >= 5
     }
-    
+
     var body: some View {
         switch family {
         case .systemSmall:
@@ -100,7 +100,7 @@ struct HomeScreenWidgetEntryView: View {
 private struct SmallWidgetView: View {
     let entry: HomeScreenEntry
     let shouldEncourage: Bool
-    
+
     var body: some View {
         VStack(spacing: 4) {
             if shouldEncourage {
@@ -118,14 +118,14 @@ private struct SmallWidgetView: View {
                     Text("Last Workout")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
-                    
+
                     Text(workout.name)
                         .font(.callout)
                         .fontWeight(.medium)
                         .lineLimit(1)
-                    
+
                     Spacer(minLength: 4)
-                    
+
                     Label("\(workout.exercizeSets.count)", systemImage: "number")
                         .font(.caption2)
                     Text(formatDuration(workout.duration))
@@ -137,7 +137,7 @@ private struct SmallWidgetView: View {
         .padding(12)
         .containerBackground(.ultraThinMaterial, for: .widget)
     }
-    
+
     private func formatDuration(_ duration: TimeInterval) -> String {
         let hours = Int(duration) / 3600
         let minutes = Int(duration) / 60 % 60
@@ -148,7 +148,7 @@ private struct SmallWidgetView: View {
 private struct MediumWidgetView: View {
     let entry: HomeScreenEntry
     let shouldEncourage: Bool
-    
+
     var body: some View {
         HStack {
             if shouldEncourage {
@@ -168,11 +168,11 @@ private struct MediumWidgetView: View {
                     Text("Last Workout")
                         .font(.caption)
                         .foregroundStyle(.secondary)
-                    
+
                     Text(workout.name)
                         .font(.headline)
                         .lineLimit(1)
-                    
+
                     HStack {
                         Label("\(workout.exercizeSets.count) sets", systemImage: "number")
                             .font(.caption)
@@ -188,7 +188,7 @@ private struct MediumWidgetView: View {
         }
         .containerBackground(.ultraThinMaterial, for: .widget)
     }
-    
+
     private func formatDuration(_ duration: TimeInterval) -> String {
         let hours = Int(duration) / 3600
         let minutes = Int(duration) / 60 % 60

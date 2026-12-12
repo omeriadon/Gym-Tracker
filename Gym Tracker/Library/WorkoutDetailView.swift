@@ -5,8 +5,8 @@
 //  Created by Adon Omeri on 14/4/2025.
 //
 
-import SwiftUI
 import SwiftData
+import SwiftUI
 
 struct WorkoutDetailView: View {
     var workout: Workout
@@ -40,12 +40,13 @@ struct WorkoutDetailView: View {
                         Section {
                             TextField("Workout Name", text: $name)
                                 .onChange(of: name) {
-                                    saveName() }
+                                    saveName()
+                                }
                         } header: {
                             Label("Name", systemImage: "pencil")
                         }
                         .listRowBackground(UltraThinView())
-                        
+
                         Section {
                             Text(formatDuration(workout.duration))
                                 .monospacedDigit()
@@ -76,7 +77,7 @@ struct WorkoutDetailView: View {
                                         } label: {
                                             Label("Delete", systemImage: "trash")
                                         }
-                                        
+
                                         Button {
                                             editingSet = set
                                             editReps = "\(set.reps)"
@@ -89,7 +90,7 @@ struct WorkoutDetailView: View {
                                     }
                                 }
                                 .onDelete { indices in
-                                    indices.forEach { index in
+                                    for index in indices {
                                         workout.exercizeSets.remove(at: index)
                                     }
                                     try? modelContext.save()
@@ -103,7 +104,8 @@ struct WorkoutDetailView: View {
                         Section {
                             TextEditor(text: $notes)
                                 .onChange(of: notes) {
-                                    saveNotes() }
+                                    saveNotes()
+                                }
                         } header: {
                             Label("Notes", systemImage: "book")
                         }
@@ -142,7 +144,7 @@ struct WorkoutDetailView: View {
                         }
                     }
                 }
-                
+
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button(role: .destructive) {
                         showDeleteAlert = true
@@ -159,7 +161,7 @@ struct WorkoutDetailView: View {
                 }
             }
             .alert("Delete Workout", isPresented: $showDeleteAlert) {
-                Button("Cancel", role: .cancel) { }
+                Button("Cancel", role: .cancel) {}
                 Button("Delete", role: .destructive) {
                     modelContext.delete(workout)
                     try? modelContext.save()
@@ -204,7 +206,8 @@ struct WorkoutDetailView: View {
                         ToolbarItem(placement: .confirmationAction) {
                             Button("Save") {
                                 if let reps = Int(editReps),
-                                   let weight = Double(editWeight) {
+                                   let weight = Double(editWeight)
+                                {
                                     set.reps = reps
                                     set.weight = weight
                                     set.hitFailure = editFailureLevel
@@ -235,12 +238,12 @@ struct WorkoutDetailView: View {
         workout.notes = notes
         try? modelContext.save()
     }
-    
+
     private func formatDuration(_ duration: TimeInterval) -> String {
         let hours = Int(duration) / 3600
         let minutes = Int(duration) / 60 % 60
         let seconds = Int(duration) % 60
-        
+
         if hours > 0 {
             return String(format: "%d:%02d:%02d", hours, minutes, seconds)
         } else {
